@@ -17,4 +17,4 @@ At its core, the RFBuilder framework is an interconnected fabric of carefully cr
 
 These blocks all then connect together to create your bespoke test and measurement toolchains. For example, a simple oscilloscope could be constructed by connecting an ADC block to a Data logger block, which would then capture samples and relay them back to your Python interface. Likewise, an AWG can be constructed by piping the AWG blocks' output straight out of a DAC. If you want a simple filter, you can input data from the ADC Block, connect it to the FIR Filter and then feed it back out to a DAC. The possibilities of these combinations are endless.
 
-Take a look at [Getting Started](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/Getting_Started), to being using RFBuilder.
+Take a look at [Getting Started](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/Getting-Started), to being using RFBuilder.
