@@ -1,5 +1,5 @@
 ## What is an RFBuilder Board?
-
+Within the RFBuilder framework, a `board` is refering the exact FPGA development board (not chip) that is being used. Each different board will have a different RF frontend and, therefore, requires a different initial setup. As seen in [Getting Started](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/Getting-Started), the board must be initialised first, and then passed into the `RFBuilder` instance.
 
 ## Current Boards
 ### RFSoC4x2
