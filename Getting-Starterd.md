@@ -15,8 +15,9 @@ To configure your board to run the RFBuilder firmware and hardware, you must fir
    - Take note of the following values: `ipv4 address`, and `subnet mask`
    - Open the `RFBuilder.cfg` file that was downloaded with the board, and replace the ip address and subnet mask fields with the values you just found.
    - Save and Exit.
-4. Ensure the `BOOT` switch on your RFSoC board is set to `SD` instead of `UART`
-5. Load the SD card into the slot on your board, and power it on. You will know RFBuilder is loading if the OLED display lights up with `RFBuilder!`
+4. Ensure the `BOOT` switch on your RFSoC board is set to `SD` instead of `UART`.
+5. Load the SD card into the slot on your board, and power it on. You will know RFBuilder is loading if the OLED display lights up with `RFBuilder!`.
+6. Once the board has fully initialised, the OLED display will show the IP address that it has been assigned.
 
 
 
