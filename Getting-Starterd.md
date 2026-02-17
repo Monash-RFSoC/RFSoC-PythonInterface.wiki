@@ -63,14 +63,9 @@ The blocks we will use to do this are the [ArbitraryWaveformGenerator (AWG)]() b
 
 * DataLogger : The DataLogger inputs data from its single input port, and hands it back to your python script through its `.read()` method.
 
-The system we create will simply connect the AWG to the DataLogger to verify that everything _internal to the board_ is working properly.
+The system we create will simply connect the output from the AWG to the input of the DataLogger. This will not utilise the RF front end of the RFSoC, but will provide a good baseline for your understanding, as well as ensure the RFBuilder firmware is working as expected.
 
-The system we create is illustrated can be found in the diagram below:
-
-*** INSERT IMAGE HERE ***
-
-
-First, we must create the ArbitraryWaveformGenerator block with our desired waveform type and frequency:
+To begin, we must create the ArbitraryWaveformGenerator block with our desired waveform type and frequency:
 
 ```py
 awg = ArbitraryWaveformGenerator(WaveType.SINE, 500e6)
@@ -122,7 +117,7 @@ print(rf_builder)
 ```
 
 
-## 3. configuring the RFSoC with our system
+## 3. Programming the RFSoC
 Now that we have a fully connected multi-block system, lets upload it to the RFSoC, and read the data from our DataLogger.
 
 This can be done very simply using the following command: 
@@ -138,10 +133,17 @@ Once uploaded, it will begin running automatically. You can now read the data fr
 ```py
 import matplotlib.pyplot as plt
 
-# INSERT MATPLOTLIB CODE HERE
-while (True):
-	data = logger.read()
-	# PLOT DATA CODE HERE
+plt.ion()
+fig, ax = plt.subplots()
+line, = ax.plot([], [])
+plt.show()
+while True:
+    wave, time = logger.read()
+    line.set_data(time, wave)
+    ax.relim()
+    ax.autoscale_view()
+    fig.canvas.draw_idle()
+    fig.canvas.flush_events()
 ```
 
 If all is working as expected, you should see the following waveform:
@@ -149,15 +151,13 @@ If all is working as expected, you should see the following waveform:
 ***INSERT WAVEFORM IMAGE HERE***
 
 
-This concluded the basic use of the RFBuilder system, another example will be walkedthrough below that explores the usage of the RFSoC's RF capabilities. More examples can alse be found in the [Examples]() chapter, that cover a few of the more specific use cases.
+This concluded the basic use of the RFBuilder system. Another example will be walked through below that explores the usage of the RFSoC's RF capabilities. More examples can also be found in the [Examples]() chapter, that cover a few of the more specific use cases.
 
 
 
 # RF Integration
 
-To create the most basic system, let's start by looking at how we can utilise the RF front end of your RFSoC.
-
-Every single board has a set of ADCs and DACs that can be utilised. These are pre-programmed for you, based on the type of board you have initialised your system with. For the RFSoC4x2 board, there will be 2 x DACs and 4 x ADCs.
+Every single RFSoC board has a set of ADCs and DACs that can be utilised. These are pre-programmed for you, based on the type of board you have initialised your system with. For the RFSoC4x2 board, there will be 2 x DACs and 4 x ADCs.
 
 You can access the DACs and ADCs on your board by executing `rf_builder.get_dacs()` and `rf_builder.get_adcs()` respectively. These commands will return the DACs and ADCs as a list of `RFBlock` objects, in order of their appearance on your RFSoC. i.e. `rf_builder.get_dacs()[0]` and `rf_builder.get_dacs()[1]` is 'dac_a' and 'dac_b' on your board respectively. 
 
@@ -171,7 +171,32 @@ adcs = rf_builder.get_adcs()
 print([adc.name for adc in adcs])
 ```
 
+Each DAC and ADC retrieved through this instruction acts as an individual block in the RFBuidler system. That means that we can connect them to other blocks in the same was as we did above.
 
+Using this information, let's build a simple feedback system that sends data out of the DAC and then reads it back in from an ADC. To manipulate the data inside the RFSoC, we will use the [ArbitraryWaveformGenerator]() and [DataLogger]() blocks from above. The AWG will provide waveform data to the DAC, which will then be connected to an ADC using an SMA cable, which will then sample the waveform and output the data to the data logger module. 
 
-### 3. Upload your system to your RFSoC.
+The image below represents the system that will be created, as is followed by the python script to connect the blocks as described above.
+
+*** IMAGE HERE ***
+
+```py
+from RFBuilder import *
+
+board = RFSoC4x2()
+
+rf_builder = RFBuilder(board, "x.x.x.x", 8080)
+
+dacs = rf_builder.get_dacs()
+adcs = rf_builder.get_adcs()
+
+awg = ArbitraryWaveformGenerator(WaveType.Sine, 1200e6)
+rf_builder.register_block(awg)
+
+logger = DataLogger()
+rf_builder.register_block(logger)
+
+rf_builder.register_connection(awg, dacs[0]) ## dacs[0] = dac_a on the RFSoC4x2
+rf_builder.register_connection(adcs[0], logger) ## adcs[0] = adc_a on the RFSoC4x2
+```
+
 
