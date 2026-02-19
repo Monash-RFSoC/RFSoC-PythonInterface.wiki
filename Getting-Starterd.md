@@ -126,7 +126,29 @@ This can be done very simply using the following command:
 rf_builder.update()
 ```
 
-This command packages up your system and transmits it to your RFSoC board. The python RFBuilder instance keeps track of any changes made after this point, so if you make any changes and re-upload (e.g `awg.set_freq(1.1e12)`), it will only upload what is necessary.
+This command packages up your system and transmits it to your RFSoC board. The python RFBuilder instance keeps track of any changes made after this point, so if you make any changes and re-upload (e.g `awg.set_freq()`), it will only upload what is necessary. Once added to the script, we end up with the following code:
+
+```py
+from RFBuilder import *
+
+board = RFSoC4x2
+
+rf_builder = RFBuilder(board, "x.x.x.x", 8080)
+
+awg = ArbitraryWaveformGenerator(WaveType.SINE, 500e6)
+rf_builder.register_block(awg)
+
+logger = DataLogger()
+rf_builder.register_block(logger)
+
+rf_builder.register_connection(awg, logger)
+
+print(rf_builder)
+
+rf_builder.update()
+```
+
+
 
 Once uploaded, it will begin running automatically. You can now read the data from the logger with `logger.read()`, and use it however you would like. The following `matplotlib` script will continuously read from the logger and plot the data for you:
 
