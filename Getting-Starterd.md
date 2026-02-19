@@ -219,6 +219,8 @@ rf_builder.register_block(logger)
 
 rf_builder.register_connection(awg, dacs[0]) ## dacs[0] = dac_a on the RFSoC4x2
 rf_builder.register_connection(adcs[0], logger) ## adcs[0] = adc_a on the RFSoC4x2
+
+rf_builder.update()
 ```
 
 
