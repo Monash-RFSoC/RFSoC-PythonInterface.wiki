@@ -117,7 +117,7 @@ print(rf_builder)
 ```
 
 
-## 3. Programming the RFSoC
+### 3. Programming the RFSoC
 Now that we have a fully connected multi-block system, lets upload it to the RFSoC, and read the data from our DataLogger.
 
 This can be done very simply using the following command: 
