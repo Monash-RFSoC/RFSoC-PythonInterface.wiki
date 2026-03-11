@@ -17,22 +17,38 @@ Like many other Pulse Blasters, the RFBuilder Pulse Blaster is controlled using 
 
 Setting up the Pulse Blaster for operation will not be covered in detail here, as it is explained for the general case in the Getting Started section. Once the Pulse Blaster has been set up, writing instructions can begin.
 Individual instructions are written to the Pulse Blaster using the `add_instruction()` method. The `add_instruction()` method is used to spesify all of the input fields for each instruction. The input fields are described below, in their order within the `add_instruction()` method
+
 phasehopFlag
+
 - Setting this to 0 lets the Pulse Blaster run as normal
 - Setting this to 1 will prevent the frequency of the word changing for the DDS but will step the output over by the amount spesified in freqWord (described below). This allows for a global phase offset to be applied to the DDS output
+
 resyncFlag
+
 - On a positive edge of this flag, the phase accumulator inside the DDS will be set back to 0
+
 ampWord
+
 - This field can take on an integer between 0 and (2^16)-1, with (2^16)-1 representing the maximum amplitude output from the DDS
+
 phaseWord
+
 - Used to set add a consistent phase offset to the output of the DDS. Can take a value between 0 and 360 (measured in degrees)
+
 freqWord
+
 - Used to set the frequency of the DDS, measured in MHz, can take a value from 0-4000
+
 ttlStates
+
 - A 12 bit binary integer, each bit coresponds to 1 of the 12 ttl output lines. Currently the lower 8 are routed to syzygy ports and the upper 4 bits to PMOD ports
+
 dataField
+
 - Used to provide the necessary data depending on the choice of opcode (detailed below)
+
 opcode
+
 - Can take on one of CONT, LONG_DELAY, LOOP, END_LOOP, BRANCH, JSR, RTS, WAIT, STOP
 - Below lists what should be put in the data field depending on your chosen opcode
 - CONT: Not applicable
@@ -43,7 +59,9 @@ opcode
 - RTS: Not applicable
 - WAIT: Not applicable
 - STOP: Not applicable
+
 delayField
+
 - How long, in nanoseconds, should the Pulse Blaster wait before executing the instruction AFTER the current instruction
  
 
