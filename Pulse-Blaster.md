@@ -77,7 +77,7 @@ delayField
 
 ### add_instruction()
 `add_instruction(phaseWord, opcode, freqWord)`
-* `phaseWord`: tesuiofh
+* `phaseHopFlag` [0 | 1]: Setting this flag high will prevent the frequency of the word changing for the DDS but will step the output over by the amount specified in freqWord (described below). This allows for a global phase offset to be applied to the DDS output
 * `opcode`: testawdawd
 
 ### set_pin()
