@@ -4,3 +4,5 @@
 | 1     | centered      |
 | 2     | are neat      |
 | 2     | are neat      |
+| 2     | are neat      |
+| 2     | are neat      |
