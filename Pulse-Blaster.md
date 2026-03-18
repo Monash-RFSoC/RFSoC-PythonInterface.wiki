@@ -76,6 +76,9 @@ delayField
 ## Python API
 
 ### add_instruction()
+`add_instruction(phaseWord, opcode, freqWord)`
+* `phaseWord`: tesuiofh
+* `opcode`: testawdawd
 
 ### set_pin()
 
