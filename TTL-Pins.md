@@ -17,7 +17,7 @@
 | 11     | `SYZYGY_IN[3] (S22)`      | `PULSE_BLASTER_ISR`|
 | 12     | `PULSE_BLASTER_TTL[0]`      |`NC` |
 | 13     | `PULSE_BLASTER_TTL[1]`      |`NC` |
-| 14     | `PULSE_BLASTER_TTL[2]`      |`SYZYGY_IN[0] (S24)` |
+| 14     | `PULSE_BLASTER_TTL[2]`      |`SYZYGY_OUT[0] (S24)` |
 | 15     | `PULSE_BLASTER_TTL[3]`      |`SYZYGY_OUT[1] (S26)` |
 | 16     | `PULSE_BLASTER_TTL[4]`      |`SYZYGY_OUT[2] (S17)` |
 | 17     | `PULSE_BLASTER_TTL[5]`      |`SYZYGY_OUT[3] (S19)` |
