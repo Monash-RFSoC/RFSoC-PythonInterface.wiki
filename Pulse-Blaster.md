@@ -103,7 +103,18 @@ Test
 
 Test outside
 
+> [!NOTE]
+> TEst
 
+
+> [!DANGER]
+> TEST
+
+> [!CAUTION]
+> TEST
+
+> [!IMPORTANT]
+> TEST
 
 
 
