@@ -26,12 +26,12 @@ There are a number of hardware parameters it is important to be aware of when op
 Setting up the Pulse Blaster for operation will not be covered in detail here, as it is explained for the general case in the Getting Started section. Once the Pulse Blaster has been set up, writing instructions can begin.
 Individual instructions are written to the Pulse Blaster using the `add_instruction()` method. The `add_instruction()` method is used to spesify all of the input fields for each instruction. The input fields are described below, in their order within the `add_instruction()` method
 
-phasehopFlag
+### phasehopFlag
 
 - Setting this to 0 lets the Pulse Blaster run as normal
 - Setting this to 1 will prevent the frequency of the word changing for the DDS but will step the output over by the amount spesified in freqWord (described below). This allows for a global phase offset to be applied to the DDS output
 
-resyncFlag
+### resyncFlag
 
 - On a positive edge of this flag, the phase accumulator inside the DDS will be set back to 0
 
@@ -84,4 +84,26 @@ delayField
 ## Example Usage
 
 Once you have finished writing the program, running `RFBuilder.update()` will upload the program. To then start the program, you can either pull the external RUN pin high (TODO: note relevent SYZGY port). Alternativly, you can use the `PulseBlaster.pulse_pin("run")` or `PulseBlaster.set_pin("run",1)` and `PulseBlaster.set_pin("run",0)` respectivly. For a full list of pins from the pulse blaster you can call `PulseBlaster.get_pins()` which returns a dictionary containing valid pin names and their current state.  
+
+
+
+
+
+* List
+- List
+
+- List
+  - List 2
+  - List 2
+    - List 3
+
+
+> Indent Block
+Test
+
+Test outside
+
+
+
+
 
