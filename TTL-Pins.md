@@ -3,10 +3,10 @@
 
 | Index  | Input Side   | Output Side |
 | :----: | :-----------: | :-----------: |
-| 0      | `PUSH_BUTTON[0]` | `LED[0]` |
-| 1      | `PUSH_BUTTON[1]`      | `LED[1]`|
-| 2      | `PUSH_BUTTON[2]`      | `LED[2]`|
-| 3      | `PUSH_BUTTON[3]`      | `LED[3]`|
+| 0      | `KEY[0]` | `LED[0]` |
+| 1      | `KEY[1]`      | `LED[1]`|
+| 2      | `KEY[2]`      | `LED[2]`|
+| 3      | `KEY[3]`      | `LED[3]`|
 | 4      | `SOFTWARE[0]`      | `DIGITISER_TRIGGER[0]`|
 | 5      | `SOFTWARE[1]`      | `DIGITISER_TRIGGER[1] (NOT IMPLEMENTED)`|
 | 6      | `SOFTWARE[2]`      | `DIGITISER_TRIGGER[2] (NOT IMPLEMENTED)`|
