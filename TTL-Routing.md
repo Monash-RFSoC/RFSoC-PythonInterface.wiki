@@ -1,5 +1,8 @@
 
-## TTL Crossbar inputs
+## TTL Crossbar connections
+> [!NOTE]
+> "Input side" here is referring to the input of the crossbar. You can route a pin from its input side to the output side. 
+> The labelling refers to where it came from, or where it is going, depending on the side.
 
 | Index  | Input Side   | Output Side |
 | :----: | :-----------: | :-----------: |
