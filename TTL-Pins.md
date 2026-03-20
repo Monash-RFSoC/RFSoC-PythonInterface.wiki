@@ -12,7 +12,7 @@
 | 6      | `SOFTWARE2`      | `DIGITIZER_TRIG2 (NOT IMPLEMENTED)`|
 | 7      | `SOFTWARE3`      | `DIGITIZER_TRIG3 (NOT IMPLEMENTED)`|
 | 8      | `SYZYGY_IN0 (S16)`      | `PB_RUN`|
-| 9      | `SYZYGY_IN1 (S18)`      | `PB_TRIGGER`|
+| 9      | `SYZYGY_IN1 (S18)`      | `PB_TRIG`|
 | 10     | `SYZYGY_IN2 (S20)`      | `PB_RSTN`|
 | 11     | `SYZYGY_IN3 (S22)`      | `PB_ISR`|
 | 12     | `PB_FLAG0`      |`NC` |
