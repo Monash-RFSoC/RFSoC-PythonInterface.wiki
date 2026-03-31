@@ -1,13 +1,13 @@
 ## Conceptual Overview
 
-The RFbuilder Pulse Blaster (taking its name from similar products produced by SpinCore and other companies) is a deterministic timing control unit designed for generating TTL pulse sequences and phase/frequency modulated sine wave outputs. It has 12 TTL output lines, each of which can be toggled at 250MHz. The Pulse Blaster also contains a Direct Digital Synthesizer (DDS) which outputs a sine wave that can be controlled using a frequency word, phase offset word and amplitude word.
+The RFbuilder Pulse Blaster (taking its name from similar products produced by SpinCore and other companies) is a control unit designed for generating TTL pulse sequences and phase/frequency modulated sine wave outputs. It has 12 TTL output lines, each of which can be toggled at 250MHz. The Pulse Blaster also contains a Direct Digital Synthesizer (DDS) which outputs a sine wave that can be controlled using a frequency word, phase offset word and amplitude word.
 
-Like many other Pulse Blasters, the RFBuilder Pulse Blaster is controlled using a custom assembly level program written by the user before operation, and then externally triggered either via software or via a hardware trigger line. Once the start line is triggered, the Pulse Blaster will execute the program with deterministic timing, allowing for output consistency across multiple runs of the program. Writing of these programs is done via this Python Library, and detailed instruction on how to write programs are explained in the section below.
+Like many other Pulse Blasters, the RFBuilder Pulse Blaster is controlled using a custom assembly level program written by the user before operation, and then externally triggered either via software or via a hardware trigger line. Once the start line is pulled high, the Pulse Blaster will execute the program with deterministic timing, allowing for output consistency across multiple runs of the program. Writing of these programs is done via this Python Library, and detailed instruction on how to write programs are explained in the section below.
 
 ## Specs and Capabilities
 **Hardware specs**
-- Clock Frequency: 500MHz
-- Sample Frequency: 8Gsps
+- Internal clock frequency: 500MHz
+- DAC sample Frequency: 8Gsps
 - Bandwidth (up to -3dB point): 3GHz
 - Number of TTL lines: 12
 
