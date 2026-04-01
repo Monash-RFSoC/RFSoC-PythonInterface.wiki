@@ -4,6 +4,11 @@ The RFbuilder Pulse Blaster (taking its name from similar products produced by S
 
 Like many other Pulse Blasters, the RFBuilder Pulse Blaster is controlled using a custom assembly level program written by the user before operation, and then externally triggered either via software or via a hardware trigger line. Once the start line is pulled high, the Pulse Blaster will execute the program with deterministic timing, allowing for output consistency across multiple runs of the program. Writing of these programs is done via this Python Library, and detailed instruction on how to write programs are explained in the section below.
 
+##Creating and using the PulseBlaster
+The following section assumes you have already read the [Getting Started](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/Getting-Started) page of this wiki. Once you have a basic system set up, you can create an instance of `PulseBlaster` in your code
+
+
+
 ## Specs and Capabilities
 **Hardware specs**
 - Internal clock frequency: 500MHz
