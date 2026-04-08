@@ -102,7 +102,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - Note even if the amplitude word is 0, the phase accumulator of the DDS inside the PulseBlaster will still increment if freqWord!=0 
 
 ### phaseWord
-- Possible values: 0-360
+- Possible values: 0 to 360
 - Default value: None
 - Intended use: Add a consistent phase offset to the output of the DDS. 
     - This value must be held for subsequent instructions if the phase offset should remain the same
@@ -110,7 +110,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - If a relative or permanent phase offset is required, see the section above on the phasehopFlag
 
 ### freqWord
-- Possible values: 0-7999999999.999972
+- Possible values: 0 to 7999999999.999972
 - Default value: None
 - Used to set the frequency of the DDS, measured in Hz
     - By setting to the maximum possible frequency (7999999999.999972), the frequency will hold over from the previous instruction, rather than updating
@@ -119,7 +119,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 > Setting freqWord  $\geq4000\cdot10^6$ will result in aliasing of the signal, as such, the practical use range is 0-4000*10**6
 
 ### ttlStates
-- Possible values: 0-0b111111111111
+- Possible values: 0 to 0b111111111111
 - Default value: 0
 - Intended use: Each bit of ttlStates coresponds to 1 of the 12 ttl output lines. Setting a bit to 0 sets the output ttl line low, setting a bit to 1 sets it high
     - For more information on how the ttl lines map to board outputs, see [TTL Routing](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/TTL-Routing)
@@ -136,7 +136,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - For more details, see the section below
 
 ### delayField
-- Possible values: 0 - $(2^{32}-1)$
+- Possible values: 0 to $(2^{32}-1)$
 - Default value: None
 - Indented use: How long, in nanoseconds, the Pulse Blaster will wait before executing the instruction AFTER the current instruction
  
