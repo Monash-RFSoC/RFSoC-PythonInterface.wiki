@@ -81,7 +81,9 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 #### phasehopFlag
 > [!NOTE] 
 > This feature is not currently implimented
-- Possible values: 0 (default) or 1
+- Possible values: 0 or 1
+- Default value: 0
+- Units: NA
 - Intended use: Allows the user to add a permanent phase offset to the waveform
     - Archived by setting the frequency word to a different value the same clock cycle that phasehopFlag goes high
     - The phase will then step over dependent on the new frequency word
@@ -92,18 +94,21 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 ### resyncFlag
 - Possible values: 0 or 1
 - Default value: 0
+- Units: NA
 - Intended use: When set to 1, this will cause the internal frequency accumulator to reset to 0
     - This signal is internally posedge triggered. As such, even if the signal is held high for multiple clock cycles, it will only reset once, then continue operating
 
 ### ampWord
 - Possible values: any integer in the range of -32768 to 32767
 - Default value: 32767
+- Units: NA
 - Intended use: Scales the amplitude of the output waveform. 32767 results in a full scale waveform, and 0 results in a 0 output. 
     - Note even if the amplitude word is 0, the phase accumulator of the DDS inside the PulseBlaster will still increment if freqWord!=0 
 
 ### phaseWord
 - Possible values: 0 to 360
 - Default value: None
+- Units: Degrees
 - Intended use: Add a consistent phase offset to the output of the DDS. 
     - This value must be held for subsequent instructions if the phase offset should remain the same
     - This value is treated as an absolute phase offset from 0, not a relative change between instructions.
@@ -112,6 +117,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 ### freqWord
 - Possible values: 0 to 7999999999.999972
 - Default value: None
+- Units: Hertz
 - Used to set the frequency of the DDS, measured in Hz
     - By setting to the maximum possible frequency (7999999999.999972), the frequency will hold over from the previous instruction, rather than updating
     - Calling `get_freq_max()` method for the `PulseBaster` will return the maximum frequency in Hz
@@ -121,23 +127,27 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 ### ttlStates
 - Possible values: 0 to 0b111111111111
 - Default value: 0
+- Units: NA
 - Intended use: Each bit of ttlStates coresponds to 1 of the 12 ttl output lines. Setting a bit to 0 sets the output ttl line low, setting a bit to 1 sets it high
     - For more information on how the ttl lines map to board outputs, see [TTL Routing](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/TTL-Routing)
 
 ### dataField
 - Possible values: 0 to 1048575 (integer)
 - Default value: 0
+- Units: NA
 - Intended use: Used to provide the necessary data depending on the choice of opcode (detailed below)
 
 ### opcode
 - Possible values: CONT, LONG_DELAY, LOOP, END_LOOP, JSR, RTS, WAIT, STOP (in each case, as a string)
 - Default value: None
+- Units: NA
 - Intended use: Determines any additional functionality alongside updating the frequency, phase, and amplitude words, plus control flags
     - For more details, see the section below
 
 ### delayField
 - Possible values: 0 to $(2^{32}-1)$
 - Default value: None
+- Units: NA
 - Indented use: How long, in nanoseconds, the Pulse Blaster will wait before executing the instruction AFTER the current instruction
  
 
