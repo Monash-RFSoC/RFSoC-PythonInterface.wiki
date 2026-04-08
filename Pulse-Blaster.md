@@ -125,7 +125,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - For more information on how the ttl lines map to board outputs, see [TTL Routing](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/TTL-Routing)
 
 ### dataField
-- Possible values: 0-1048575
+- Possible values: 0 to 1048575 (integer)
 - Default value: 0
 - Intended use: Used to provide the necessary data depending on the choice of opcode (detailed below)
 
@@ -136,7 +136,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - For more details, see the section below
 
 ### delayField
-- Possible values: 0-$2^32-1$
+- Possible values: 0 - $(2^{32}-1)$
 - Default value: None
 - Indented use: How long, in nanoseconds, the Pulse Blaster will wait before executing the instruction AFTER the current instruction
  
@@ -162,35 +162,3 @@ There are a number of hardware parameters it is important to be aware of when op
 - Minimum time between instruction execution: 4ns
 - Trigger Latency: 2-4ns (dependent on arrival time of external trigger signal)
 - Start flag latency: 0-2ns (dependent on arrival time of external run signal) 
-
-
-
-* List
-- List
-
-- List
-  - List 2
-  - List 2
-    - List 3
-
-
-> Indent Block
-Test
-
-Test outside
-
-> [!NOTE]
-> TEst
-
-
-> [!DANGER]
-> TEST
-
-> [!CAUTION]
-> TEST
-
-> [!IMPORTANT]
-> TEST
-
-
-
