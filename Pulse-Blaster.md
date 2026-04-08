@@ -105,7 +105,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 - Intended use: Scales the amplitude of the output waveform. 32767 results in a full scale waveform, and 0 results in a 0 output. 
     - Note even if the amplitude word is 0, the phase accumulator of the DDS inside the PulseBlaster will still increment if freqWord!=0 
 
-#### phaseWord
+#### phase
 - Possible values: 0 to 360
 - Default value: None
 - Units: Degrees
@@ -114,7 +114,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - This value is treated as an absolute phase offset from 0, not a relative change between instructions.
     - If a relative or permanent phase offset is required, see the section above on the phasehopFlag
 
-#### freqWord
+#### freq
 - Possible values: 0 to 7999999999.999972
 - Default value: None
 - Units: Hertz
@@ -122,13 +122,13 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - By setting to the maximum possible frequency (7999999999.999972), the frequency will hold over from the previous instruction, rather than updating
     - Calling `get_freq_max()` method for the `PulseBaster` will return the maximum frequency in Hz
 > [!CAUTION]
-> Setting freqWord  $\geq4000\cdot10^6$ will result in aliasing of the signal, as such, the practical use range is 0-4000*10**6
+> Setting freq  $\geq4000\cdot10^6$ will result in aliasing of the signal, as such, the practical use range is 0-4000*10**6
 
 #### ttl
 - Possible values: 0 to 0b111111111111
 - Default value: 0
 - Units: NA
-- Intended use: Each bit of ttlStates coresponds to 1 of the 12 ttl output lines. Setting a bit to 0 sets the output ttl line low, setting a bit to 1 sets it high
+- Intended use: Each bit of ttl corresponds to 1 of the 12 ttl output lines. Setting a bit to 0 sets the output ttl line low, setting a bit to 1 sets it high
     - For more information on how the ttl lines map to board outputs, see [TTL Routing](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/TTL-Routing)
 
 #### data
