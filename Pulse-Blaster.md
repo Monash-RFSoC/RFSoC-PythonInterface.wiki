@@ -78,7 +78,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 
 
 
-#### phasehopFlag
+#### phasehop
 > [!NOTE] 
 > This feature is not currently implimented
 - Possible values: 0 or 1
@@ -91,14 +91,14 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - The frequency should be set back to its original value on the next clock cycle, and phasehopFlag should be deasserted
  
 
-#### resyncFlag
+#### resync
 - Possible values: 0 or 1
 - Default value: 0
 - Units: NA
 - Intended use: When set to 1, this will cause the internal frequency accumulator to reset to 0
     - This signal is internally posedge triggered. As such, even if the signal is held high for multiple clock cycles, it will only reset once, then continue operating
 
-#### ampWord
+#### amp
 - Possible values: any integer in the range of -32768 to 32767
 - Default value: 32767
 - Units: NA
@@ -124,14 +124,14 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 > [!CAUTION]
 > Setting freqWord  $\geq4000\cdot10^6$ will result in aliasing of the signal, as such, the practical use range is 0-4000*10**6
 
-#### ttlStates
+#### ttl
 - Possible values: 0 to 0b111111111111
 - Default value: 0
 - Units: NA
 - Intended use: Each bit of ttlStates coresponds to 1 of the 12 ttl output lines. Setting a bit to 0 sets the output ttl line low, setting a bit to 1 sets it high
     - For more information on how the ttl lines map to board outputs, see [TTL Routing](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/TTL-Routing)
 
-#### dataField
+#### data
 - Possible values: 0 to 1048575 (integer)
 - Default value: 0
 - Units: NA
@@ -144,7 +144,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 - Intended use: Determines any additional functionality alongside updating the frequency, phase, and amplitude words, plus control flags
     - For more details, see the section below
 
-#### delayField
+#### delay
 - Possible values: 0 to $(2^{32}-1)$
 - Default value: None
 - Units: NA
