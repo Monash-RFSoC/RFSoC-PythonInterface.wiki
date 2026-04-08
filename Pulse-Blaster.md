@@ -91,21 +91,21 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - The frequency should be set back to its original value on the next clock cycle, and phasehopFlag should be deasserted
  
 
-### resyncFlag
+#### resyncFlag
 - Possible values: 0 or 1
 - Default value: 0
 - Units: NA
 - Intended use: When set to 1, this will cause the internal frequency accumulator to reset to 0
     - This signal is internally posedge triggered. As such, even if the signal is held high for multiple clock cycles, it will only reset once, then continue operating
 
-### ampWord
+#### ampWord
 - Possible values: any integer in the range of -32768 to 32767
 - Default value: 32767
 - Units: NA
 - Intended use: Scales the amplitude of the output waveform. 32767 results in a full scale waveform, and 0 results in a 0 output. 
     - Note even if the amplitude word is 0, the phase accumulator of the DDS inside the PulseBlaster will still increment if freqWord!=0 
 
-### phaseWord
+#### phaseWord
 - Possible values: 0 to 360
 - Default value: None
 - Units: Degrees
@@ -114,7 +114,7 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - This value is treated as an absolute phase offset from 0, not a relative change between instructions.
     - If a relative or permanent phase offset is required, see the section above on the phasehopFlag
 
-### freqWord
+#### freqWord
 - Possible values: 0 to 7999999999.999972
 - Default value: None
 - Units: Hertz
@@ -124,27 +124,27 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 > [!CAUTION]
 > Setting freqWord  $\geq4000\cdot10^6$ will result in aliasing of the signal, as such, the practical use range is 0-4000*10**6
 
-### ttlStates
+#### ttlStates
 - Possible values: 0 to 0b111111111111
 - Default value: 0
 - Units: NA
 - Intended use: Each bit of ttlStates coresponds to 1 of the 12 ttl output lines. Setting a bit to 0 sets the output ttl line low, setting a bit to 1 sets it high
     - For more information on how the ttl lines map to board outputs, see [TTL Routing](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/TTL-Routing)
 
-### dataField
+#### dataField
 - Possible values: 0 to 1048575 (integer)
 - Default value: 0
 - Units: NA
 - Intended use: Used to provide the necessary data depending on the choice of opcode (detailed below)
 
-### opcode
+#### opcode
 - Possible values: CONT, LONG_DELAY, LOOP, END_LOOP, JSR, RTS, WAIT, STOP (in each case, as a string)
 - Default value: None
 - Units: NA
 - Intended use: Determines any additional functionality alongside updating the frequency, phase, and amplitude words, plus control flags
     - For more details, see the section below
 
-### delayField
+#### delayField
 - Possible values: 0 to $(2^{32}-1)$
 - Default value: None
 - Units: NA
