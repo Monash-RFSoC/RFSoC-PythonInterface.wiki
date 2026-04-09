@@ -71,23 +71,23 @@ To begin, we must create the ArbitraryWaveformGenerator block with our desired w
 awg = ArbitraryWaveformGenerator(WaveType.SINE, 500e6)
 ```
 
-Then we register it with our RFBuilder instance:
+Then we add it to our RFBuilder instance:
 
 ```py
-rf_builder.register_block(awg)
+rf_builder.add(awg)
 ```
 
 Next, we must do the same with our DataLogger, like this:
 
 ```py
 logger = DataLogger()
-rf_builder.register_block(logger)
+rf_builder.add(logger)
 ```
 
-We can then connect these blocks using the RFBuilder's `register_connection(input, output)` method:
+We can then connect these blocks using the RFBuilder's `connect(input, output)` method:
 
 ```py
-rf_builder.register_connection(awg, logger)
+rf_builder.connect(awg, logger)
 ```
 
 Finally, lets print the `rf_builder` instance to see what has been loaded.
@@ -106,12 +106,12 @@ board = RFSoC4x2
 rf_builder = RFBuilder(board, "x.x.x.x", 8080)
 
 awg = ArbitraryWaveformGenerator(WaveType.SINE, 500e6)
-rf_builder.register_block(awg)
+rf_builder.add(awg)
 
 logger = DataLogger()
-rf_builder.register_block(logger)
+rf_builder.add(logger)
 
-rf_builder.register_connection(awg, logger)
+rf_builder.connect(awg, logger)
 
 print(rf_builder)
 ```
@@ -136,12 +136,12 @@ board = RFSoC4x2
 rf_builder = RFBuilder(board, "x.x.x.x", 8080)
 
 awg = ArbitraryWaveformGenerator(WaveType.SINE, 500e6)
-rf_builder.register_block(awg)
+rf_builder.add(awg)
 
 logger = DataLogger()
-rf_builder.register_block(logger)
+rf_builder.add(logger)
 
-rf_builder.register_connection(awg, logger)
+rf_builder.connect(awg, logger)
 
 print(rf_builder)
 
@@ -212,13 +212,13 @@ dacs = rf_builder.get_dacs()
 adcs = rf_builder.get_adcs()
 
 awg = ArbitraryWaveformGenerator(WaveType.Sine, 1200e6)
-rf_builder.register_block(awg)
+rf_builder.add(awg)
 
 logger = DataLogger()
-rf_builder.register_block(logger)
+rf_builder.add(logger)
 
-rf_builder.register_connection(awg, dacs[0]) ## dacs[0] = dac_a on the RFSoC4x2
-rf_builder.register_connection(adcs[0], logger) ## adcs[0] = adc_a on the RFSoC4x2
+rf_builder.connect(awg, dacs[0]) ## dacs[0] = dac_a on the RFSoC4x2
+rf_builder.connect(adcs[0], logger) ## adcs[0] = adc_a on the RFSoC4x2
 
 rf_builder.update()
 ```
