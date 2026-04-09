@@ -172,7 +172,7 @@ Currently, there are 9 different opcodes, each with different functionalities. S
 - Function: Will loop the code in between the LOOP instruction and the next END_LOOP instruction a number of times equal to the value in the data field of the LOOP instruction
 
 #### END_LOOP
-- Data field value: The instruction number of the LOOP 
+- Data field value: The instruction number of the LOOP zz
 
 
 
