@@ -151,7 +151,22 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
 - Indented use: How long, in nanoseconds, the Pulse Blaster will wait before executing the instruction AFTER the current instruction
  
 
-## Description of opcodes
+### Description of opcodes
+Currently, there are 9 different opcodes, each with different functionalities. Some opcodes additionally require an input argument, provided via the data field (see above section on fields in the instruction word). It should be noted while each opcode will result in slightly different behavior, there is some functionality common across all opcodes. Whenever an instruction is executed, the phase, frequency, and amplitude words are updated immediately, along with all the flags. In most cases, the processor will then wait an amount of time specified by the delay field before moving to the next instruction (the only opcodes that deviate from this behavior are STOP and WAIT).     
+
+#### CONT
+- Data field value: NA
+- Function: Continue to the next instruction
+    - This opcode adds no additional functionality on top of the basic instruction execution
+    - When an instruction with the "CONT" opcode is executed, the phase, frequency, and amplitude words, along with all flags will be updated on the clock edge the instruction is read
+    - The processor will then wait an amount of time specified by the delay field of the instruction before moving onto the next instruction
+
+#### STOP
+- Data field value: NA
+- Function: Halt the program execution
+    - When a STOP instruction is executed, the phase, frequency, amplitude, and flags are updated as normal
+    - After the values are updated, the program halts execution, it will return to the 
+
 
 
 
