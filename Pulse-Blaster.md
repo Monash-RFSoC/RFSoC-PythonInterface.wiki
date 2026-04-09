@@ -65,13 +65,12 @@ rf_builder.register_connection(pb, logger)
 scale = 10**6
 pb.add_instruction(100*scale,0,"CONT",20)
 pb.add_instruction(200*scale,0,"CONT",20)
-pb.add_instruction(200*scale,180,"CONT".30)
+pb.add_instruction(200*scale,180,"CONT",30)
 pb.add_instruction(0,0,"STOP",4)
 
 rf_builder.update()
 rf_builder.ttl.update_state("PB_RUN",2)
 ```
-
 ## Instruction Format
 ### Fields in the instruction word
 The PulseBlaster operated by executing a series of custom format instruction, each of which specifies a frequency, phase offset, and amplitude that the output waveform. Additionally, there are a number of flags and data fields that allow for writing efficent programs to generate complex modulation sequences. Each field in the instruction word is outlined below, in order of MSB to LSB.
