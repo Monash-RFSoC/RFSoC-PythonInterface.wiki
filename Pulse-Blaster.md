@@ -165,7 +165,14 @@ Currently, there are 9 different opcodes, each with different functionalities. S
 - Data field value: NA
 - Function: Halt the program execution
     - When a STOP instruction is executed, the phase, frequency, amplitude, and flags are updated as normal
-    - After the values are updated, the program halts execution, it will return to the 
+    - After the values are updated, the program halts execution, it will return to the starting memory address and wait for the rising edge of the run line before executing the program again
+
+#### LOOP
+- Data field value: Number of times for the proceeding code to loop
+- Function: Will loop the code in between the LOOP instruction and the next END_LOOP instruction a number of times equal to the value in the data field of the LOOP instruction
+
+#### END_LOOP
+- Data field value: The instruction number of the LOOP 
 
 
 
