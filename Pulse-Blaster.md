@@ -145,11 +145,11 @@ The PulseBlaster operated by executing a series of custom format instruction, ea
     - For more details, see the section below
 
 #### delay
-- Possible values: 0 to $(2^{32}-1)$
+- Possible values: Even numbers from 4 to $(2^{32}-1)$
 - Default value: None
 - Units: NA
 - Indented use: How long, in nanoseconds, the Pulse Blaster will wait before executing the instruction AFTER the current instruction
- 
+
 
 ### Description of opcodes
 Currently, there are 9 different opcodes, each with different functionalities. Some opcodes additionally require an input argument, provided via the data field (see above section on fields in the instruction word). It should be noted while each opcode will result in slightly different behavior, there is some functionality common across all opcodes. Whenever an instruction is executed, the phase, frequency, and amplitude words are updated immediately, along with all the flags. In most cases, the processor will then wait an amount of time specified by the delay field before moving to the next instruction (the only opcodes that deviate from this behavior are STOP and WAIT).     
@@ -166,13 +166,42 @@ Currently, there are 9 different opcodes, each with different functionalities. S
 - Function: Halt the program execution
     - When a STOP instruction is executed, the phase, frequency, amplitude, and flags are updated as normal
     - After the values are updated, the program halts execution, it will return to the starting memory address and wait for the rising edge of the run line before executing the program again
+    - Currently supports no more than 8 deep nested loops
 
 #### LOOP
 - Data field value: Number of times for the proceeding code to loop
 - Function: Will loop the code in between the LOOP instruction and the next END_LOOP instruction a number of times equal to the value in the data field of the LOOP instruction
 
 #### END_LOOP
-- Data field value: The instruction number of the LOOP zz
+- Data field value: The instruction address of the associated LOOP command
+     - This is simply position of the instruction in the program, if the assosiated LOOP instruction is the nth instruction, data should be set equal to n
+- Function: Used to indicate where a loop (started using a LOOP instruction) ends
+>[!CAUTION]
+>Compiler will not check to ensure the value in data field actually corresponds to a LOOP instruction. Incorrectly setting the data value can lead to undefined behaviour 
+
+#### JSR
+- Data field value: The instruction address of the subroutine to run
+- Function: Will jump to the address in the program spesified in the data field
+
+#### RTS
+- Data field value: NA
+- Function: Will return to the instruction after the last JSR was called
+> [!CAUTION]
+> If JSR is called twice, only the most recent return address will be saved
+
+#### BRANCH
+- Data field value: The instruction address to branch to
+- Function: Unconditional branch that will jump program execution to the instruction in the data field
+
+#### LONG_DELAY
+- Data field value: Value to multiply the delay field by
+- Function: When used, the processor will wait for data*delay nanoseconds before executing the next instruction, rather than simply using delay
+
+#### WAIT
+- Data field value: NA
+- Function: Program execution will pause at the current instruction, and wait until a rising edge on the trigger input line
+    - Once a rising edge has been detected, the processor will still wait for the specified time in the delay field before continuing to the next instruction
+    - This opcode is the only one for which a delay of 0 or 2 ns can be used
 
 
 
