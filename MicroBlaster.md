@@ -89,7 +89,7 @@ The MicroBlaster operated by executing a series of custom format instruction, ea
 - Units: Hertz
 - Used to set the frequency of the DDS, measured in Hz
     - By setting to the maximum possible frequency (7999999999.999972), the frequency will hold over from the previous instruction, rather than updating
-    - Calling `get_freq_max()` method for the `PulseBaster` will return the maximum frequency in Hz
+    - Calling `get_freq_max()` method for the `MicroBlaster` will return the maximum frequency in Hz
 > [!CAUTION]
 > Setting freq  $\geq4000\cdot10^6$ will result in aliasing of the signal, as such, the practical use range is 0-4000*10**6
 
