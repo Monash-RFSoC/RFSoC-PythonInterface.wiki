@@ -16,12 +16,12 @@ board = RFSoC4x2
 rf_builder = RFBuilder(board, "x.x.x.x", 8080)
 
 ub = MicroBlaster()
-rf_builder.register_block(ub)
+rf_builder.add(ub)
 
 logger = DataLogger()
-rf_builder.register_block(logger)
+rf_builder.add(logger)
 
-rf_builder.register_connection(ub, logger)
+rf_builder.connect(ub, logger)
 ```
 Next, we can start adding instructions for the MicroBlaster to execute. This is done using the `add_instruction()` method. It takes 4 mandatory input fields, with a number of additional options. The 4 mandatory fields are (in order)
 - Frequency (in Hz)
@@ -56,12 +56,12 @@ board = RFSoC4x2
 rf_builder = RFBuilder(board, "x.x.x.x", 8080)
 
 ub = MicroBlaster()
-rf_builder.register_block(ub)
+rf_builder.add(ub)
 
 logger = DataLogger()
-rf_builder.register_block(logger)
+rf_builder.add(logger)
 
-rf_builder.register_connection(ub, logger)
+rf_builder.connect(ub, logger)
 
 MHz = 10**6
 maxAmp = ub.get_max_amp()
