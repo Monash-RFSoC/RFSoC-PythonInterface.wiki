@@ -85,16 +85,15 @@ The MicroBlaster operated by executing a series of custom format instruction, ea
     - For more information on how the ttl lines map to board outputs, see [TTL Routing](https://github.com/Monash-RFSoC/RFSoC-PythonInterface/wiki/TTL-Routing)
 
 #### freq
-- Possible values: 0 to 7999999999.999972
+- Possible values: -4000000000 to 4000000000 Hz
 - Units: Hertz
 - Used to set the frequency of the DDS, measured in Hz
     - By setting to the maximum possible frequency (7999999999.999972), the frequency will hold over from the previous instruction, rather than updating
     - Calling `get_freq_max()` method for the `MicroBlaster` will return the maximum frequency in Hz
-> [!CAUTION]
-> Setting freq  $\geq4000\cdot10^6$ will result in aliasing of the signal, as such, the practical use range is 0-4000*10**6
+
 
 #### phase
-- Possible values: 0 to 360
+- Possible values: -180 to 180
 - Units: Degrees
 - Intended use: Add a consistent phase offset to the output of the DDS. 
     - This value must be held for subsequent instructions if the phase offset should remain the same
@@ -108,9 +107,10 @@ The MicroBlaster operated by executing a series of custom format instruction, ea
     - Note even if the amplitude word is 0, the phase accumulator of the DDS inside the MicroBlaster will still increment if freqWord!=0 
 
 #### delay
-- Possible values: Even numbers from 4 to $(2^{32}-1)$
+- Possible values: Even numbers from 4ns to 8 seconds (input must be specified in ns)
 - Units: NA
 - Indented use: How long, in nanoseconds, the MicroBlaster will wait before executing the instruction AFTER the current instruction
+    - When using with delayMode set to AddMode.ADD, this value can be negative but should not exceed 4 seconds. Subtracting below 0 will result in overflowing to the maximum delay.
 
 #### resync (optional)
 - Possible values: 0 or 1
@@ -128,6 +128,14 @@ The MicroBlaster operated by executing a series of custom format instruction, ea
 - Default value: None
 - Intended use: Used as a way to refer to this instruction using the branch or jump_subroutine instructions (more details below). The label must be unique, two instructions cannot have the same label
 
+#### freqMode, phaseMode, ampMode, delayMode (optional)
+
+- Possible values: AddMode.IMM, AddMode.ADD, AddMode.SET
+- Default value: AddMode.IMM
+- Intended use: Allows the user to spesify if the freq/phase/amp/delay in the instruction should be directly passed to the DDS and/or ttl flags, or if it should be used to set/add to a register which is then passed to the DDS and/or ttl flags.
+  - When the mode for one of freq/phase/amp/delay is set to AddMode.IMM, the value in that field of the instruction will be used as the input to the DDS and ttl flags for that instruction
+  - When the mode is set to AddMode.SET, the corresponding value in the instruction is used to set the value of an internal register, which then gets used as the input to the DDS and/or the ttl flags
+  - When the mode is set to AddMode.ADD, the corresponding value in the instruction is added to the internal register for that parameter, and the register is used as the input to the DDS and/or ttl flags
 
 ### Description of instruction types
 Currently, there are 9 different instruction types, each with different functionalities. Some instructions additionally require an input argument. It should be noted while each instruction type will result in slightly different behavior, there is some functionality common across all opcodes. Whenever an instruction is executed, the phase, frequency, and amplitude words are updated immediately, along with all the flags. In most cases, the processor will then wait an amount of time specified by the delay field before moving to the next instruction (the only instruction types that deviate from this behavior are stop and wait).     
